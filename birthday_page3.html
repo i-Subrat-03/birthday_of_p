@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>A gift for you!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0d0008;display:flex;justify-content:center;min-height:100vh;font-family:'Lato',sans-serif;}
+.phone{width:100%;max-width:420px;min-height:100vh;background:linear-gradient(160deg,#1a0510 0%,#2d0d1a 45%,#1f0812 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem 1.5rem;position:relative;overflow:hidden;gap:1.5rem;}
+.star{position:absolute;color:rgba(255,200,220,0.5);animation:twinkle 3s infinite;pointer-events:none;}
+@keyframes twinkle{0%,100%{opacity:0.15}50%{opacity:0.8}}
+.screen{display:none;flex-direction:column;align-items:center;gap:1.5rem;width:100%;}
+.screen.active{display:flex;animation:fadeIn 0.55s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.cf-rain{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.cf{position:absolute;top:-20px;animation:cfFall linear infinite;}
+@keyframes cfFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.hint-text{font-family:'Playfair Display',serif;color:#f8c8d8;font-size:1.4rem;font-style:italic;text-align:center;line-height:1.6;}
+.sub{color:rgba(248,200,216,0.5);font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;text-align:center;}
+.gift-btn{background:none;border:none;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;}
+@keyframes giftBounce{0%,100%{transform:translateY(0) rotate(0deg)}40%{transform:translateY(-16px) rotate(-2deg)}60%{transform:translateY(-16px) rotate(2deg)}}
+.bouncing{animation:giftBounce 1.6s ease-in-out infinite;}
+@keyframes shakeGift{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-10deg) scale(1.06)}40%{transform:rotate(10deg) scale(1.06)}60%{transform:rotate(-7deg)}80%{transform:rotate(7deg)}}
+.opening{animation:shakeGift 0.4s ease 2;}
+.cake-title{font-family:'Playfair Display',serif;color:#f8c8d8;font-size:1.35rem;font-style:italic;text-align:center;line-height:1.6;}
+.blow-hint{color:rgba(248,200,216,0.6);font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;text-align:center;}
+.btn-blow{padding:15px 50px;border-radius:40px;font-family:'Lato',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.18s;background:rgba(200,50,100,0.8);color:#fff;border:1.5px solid rgba(255,150,180,0.55);-webkit-tap-highlight-color:transparent;}
+.btn-blow:active,.btn-blow:hover{background:rgba(200,50,100,0.98);transform:scale(0.97);}
+.btn-blow:disabled{background:rgba(80,80,80,0.3);border-color:rgba(255,255,255,0.1);color:rgba(255,255,255,0.25);cursor:default;transform:none;}
+.btn-next{padding:15px 52px;border-radius:40px;font-family:'Lato',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;background:rgba(200,50,100,0.8);color:#fff;border:1.5px solid rgba(255,150,180,0.55);opacity:0;pointer-events:none;transition:opacity 0.9s ease;-webkit-tap-highlight-color:transparent;}
+.btn-next:active,.btn-next:hover{background:rgba(200,50,100,0.98);transform:scale(0.97);}
+</style>
+</head>
+<body>
+<div class="phone" id="ph">
+  <div class="cf-rain" id="cf"></div>
+
+  <!-- SCREEN 1: Gift -->
+  <div class="screen active" id="s1">
+    <div class="hint-text">Something special<br>is waiting for you, Papa 🌹</div>
+    <div class="sub">tap the gift to open</div>
+    <button class="gift-btn bouncing" id="giftBtn" onclick="openGift()">
+      <svg width="220" height="240" viewBox="0 0 200 215" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="glowBg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(220,30,30,0.4)"/>
+            <stop offset="100%" stop-color="rgba(220,30,30,0)"/>
+          </radialGradient>
+          <linearGradient id="boxBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e62222"/>
+            <stop offset="50%" stop-color="#c0392b"/>
+            <stop offset="100%" stop-color="#7b0000"/>
+          </linearGradient>
+          <linearGradient id="boxSide" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(0,0,0,0)"/>
+            <stop offset="100%" stop-color="rgba(0,0,0,0.28)"/>
+          </linearGradient>
+          <linearGradient id="lidTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff4444"/>
+            <stop offset="100%" stop-color="#c0392b"/>
+          </linearGradient>
+          <linearGradient id="ribbonY" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff9c4"/>
+            <stop offset="100%" stop-color="#f0b429"/>
+          </linearGradient>
+          <filter id="redGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="7" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="bowGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <ellipse cx="100" cy="140" rx="88" ry="75" fill="url(#glowBg)"/>
+        <ellipse cx="100" cy="135" rx="72" ry="62" fill="rgba(200,20,20,0.12)"/>
+        <ellipse cx="100" cy="210" rx="68" ry="7" fill="rgba(0,0,0,0.4)"/>
+        <rect x="18" y="98" width="164" height="108" rx="10" fill="url(#boxBody)" filter="url(#redGlow)"/>
+        <rect x="18" y="98" width="164" height="26" rx="10" fill="rgba(255,255,255,0.1)"/>
+        <rect x="152" y="98" width="30" height="108" rx="10" fill="url(#boxSide)"/>
+        <circle cx="45" cy="130" r="4" fill="rgba(255,255,255,0.08)"/>
+        <circle cx="68" cy="155" r="3" fill="rgba(255,255,255,0.07)"/>
+        <circle cx="148" cy="138" r="4" fill="rgba(255,255,255,0.07)"/>
+        <text x="76" y="166" font-size="22" fill="rgba(255,255,255,0.13)" text-anchor="middle">♥</text>
+        <rect x="88" y="98" width="24" height="108" fill="url(#ribbonY)" opacity="0.95"/>
+        <rect x="93" y="98" width="6" height="108" fill="rgba(255,255,255,0.25)"/>
+        <rect x="10" y="68" width="180" height="38" rx="9" fill="url(#lidTop)" filter="url(#redGlow)"/>
+        <rect x="10" y="68" width="180" height="13" rx="9" fill="rgba(255,255,255,0.12)"/>
+        <rect x="160" y="68" width="30" height="38" rx="9" fill="rgba(0,0,0,0.15)"/>
+        <rect x="10" y="77" width="180" height="16" fill="url(#ribbonY)" opacity="0.95"/>
+        <rect x="10" y="80" width="180" height="5" fill="rgba(255,255,255,0.22)"/>
+        <ellipse cx="70" cy="58" rx="28" ry="16" fill="url(#ribbonY)" transform="rotate(-22 70 58)" filter="url(#bowGlow)"/>
+        <ellipse cx="70" cy="58" rx="20" ry="10" fill="rgba(255,255,255,0.18)" transform="rotate(-22 70 58)"/>
+        <ellipse cx="130" cy="58" rx="28" ry="16" fill="url(#ribbonY)" transform="rotate(22 130 58)" filter="url(#bowGlow)"/>
+        <ellipse cx="130" cy="58" rx="20" ry="10" fill="rgba(255,255,255,0.18)" transform="rotate(22 130 58)"/>
+        <path d="M90 78 Q72 94 58 106" stroke="url(#ribbonY)" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M110 78 Q128 94 142 106" stroke="url(#ribbonY)" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <circle cx="100" cy="72" r="14" fill="#e67e22"/>
+        <circle cx="100" cy="72" r="9" fill="#ffeaa7"/>
+        <circle cx="96" cy="68" r="3.5" fill="rgba(255,255,255,0.55)"/>
+        <text x="12" y="90" font-size="11" fill="rgba(255,200,100,0.7)">✦</text>
+        <text x="176" y="82" font-size="9" fill="rgba(255,200,100,0.6)">✦</text>
+        <text x="168" y="210" font-size="10" fill="rgba(255,150,150,0.5)">✨</text>
+        <text x="18" y="205" font-size="9" fill="rgba(255,150,150,0.45)">✨</text>
+      </svg>
+    </button>
+    <div class="sub" id="tapHint">tap to unwrap 🎁</div>
+  </div>
+
+  <!-- SCREEN 2: Cake -->
+  <div class="screen" id="s2">
+    <div class="cake-title">Make a wish, Papa... 🌹</div>
+    <svg id="cakeSvg" width="260" height="290" viewBox="0 0 240 275" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ct1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d63031"/><stop offset="100%" stop-color="#74000d"/>
+        </linearGradient>
+        <linearGradient id="ct2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff7675"/><stop offset="100%" stop-color="#d63031"/>
+        </linearGradient>
+        <linearGradient id="ct3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffeaa7"/><stop offset="100%" stop-color="#fdcb6e"/>
+        </linearGradient>
+        <linearGradient id="cfr" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ffe0f0"/>
+        </linearGradient>
+        <linearGradient id="cside" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="rgba(0,0,0,0)"/><stop offset="100%" stop-color="rgba(0,0,0,0.18)"/>
+        </linearGradient>
+        <radialGradient id="flameOuter" cx="50%" cy="70%" r="50%">
+          <stop offset="0%" stop-color="#fff9c4"/>
+          <stop offset="40%" stop-color="#ffb300"/>
+          <stop offset="100%" stop-color="#e65100" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="cakeGlow" x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <ellipse cx="120" cy="270" rx="95" ry="9" fill="rgba(0,0,0,0.35)"/>
+      <ellipse cx="120" cy="256" rx="92" ry="11" fill="#f8c8d8"/>
+      <ellipse cx="120" cy="253" rx="84" ry="8" fill="#fff5f9"/>
+      <!-- tier 1 -->
+      <rect x="16" y="182" width="208" height="72" rx="15" fill="url(#ct1)" filter="url(#cakeGlow)"/>
+      <rect x="16" y="182" width="208" height="24" rx="15" fill="rgba(255,255,255,0.07)"/>
+      <rect x="186" y="182" width="38" height="72" rx="15" fill="url(#cside)"/>
+      <circle cx="55" cy="220" r="5.5" fill="rgba(255,255,255,0.15)"/>
+      <circle cx="160" cy="222" r="5" fill="rgba(255,255,255,0.14)"/>
+      <text x="120" y="232" font-size="15" text-anchor="middle" fill="rgba(255,255,255,0.18)">♥ ♥</text>
+      <path d="M16 182 Q27 167 38 182 Q49 167 60 182 Q71 167 82 182 Q93 167 104 182 Q115 167 126 182 Q137 167 148 182 Q159 167 170 182 Q181 167 192 182 Q203 167 214 182 Q221 174 224 182 L16 182Z" fill="url(#cfr)"/>
+      <!-- tier 2 -->
+      <rect x="44" y="118" width="152" height="68" rx="13" fill="url(#ct2)" filter="url(#cakeGlow)"/>
+      <rect x="44" y="118" width="152" height="20" rx="13" fill="rgba(255,255,255,0.08)"/>
+      <rect x="170" y="118" width="26" height="68" rx="13" fill="url(#cside)"/>
+      <circle cx="80" cy="153" r="4.5" fill="rgba(255,255,255,0.15)"/>
+      <circle cx="162" cy="155" r="4" fill="rgba(255,255,255,0.13)"/>
+      <text x="120" y="162" font-size="13" text-anchor="middle" fill="rgba(255,255,255,0.2)">♥ ♥ ♥</text>
+      <path d="M44 118 Q55 106 66 118 Q77 106 88 118 Q99 106 110 118 Q121 106 132 118 Q143 106 154 118 Q165 106 176 118 Q185 110 196 118 L44 118Z" fill="url(#cfr)"/>
+      <!-- tier 3 -->
+      <rect x="72" y="62" width="96" height="60" rx="11" fill="url(#ct3)" filter="url(#cakeGlow)"/>
+      <rect x="72" y="62" width="96" height="18" rx="11" fill="rgba(255,255,255,0.12)"/>
+      <rect x="146" y="62" width="22" height="60" rx="11" fill="url(#cside)"/>
+      <text x="120" y="96" font-size="13" text-anchor="middle" fill="rgba(180,60,0,0.3)">♥ ♥</text>
+      <path d="M72 62 Q81 51 90 62 Q99 51 108 62 Q117 51 126 62 Q135 51 144 62 Q153 51 162 62 Q168 55 168 62 L72 62Z" fill="url(#cfr)"/>
+      <!-- candles -->
+      <rect x="88" y="30" width="12" height="34" rx="5" fill="#ff6ab0"/>
+      <rect x="88" y="30" width="12" height="10" rx="5" fill="rgba(255,255,255,0.3)"/>
+      <rect x="114" y="25" width="12" height="39" rx="5" fill="#ffd700"/>
+      <rect x="114" y="25" width="12" height="10" rx="5" fill="rgba(255,255,255,0.3)"/>
+      <rect x="140" y="30" width="12" height="34" rx="5" fill="#00cec9"/>
+      <rect x="140" y="30" width="12" height="10" rx="5" fill="rgba(255,255,255,0.3)"/>
+      <!-- flames -->
+      <g id="flame1">
+        <ellipse cx="94" cy="20" rx="5.5" ry="10" fill="url(#flameOuter)" opacity="0.85"/>
+        <ellipse cx="94" cy="23" rx="3.5" ry="7" fill="#ff6b00"/>
+        <ellipse cx="94" cy="26" rx="2" ry="4" fill="#fff176"/>
+        <ellipse cx="93" cy="27" rx="1" ry="2" fill="white" opacity="0.8"/>
+        <animateTransform attributeName="transform" type="rotate" values="-4,94,30;3,94,30;-4,94,30" dur="0.6s" repeatCount="indefinite"/>
+      </g>
+      <g id="flame2">
+        <ellipse cx="120" cy="15" rx="5.5" ry="10" fill="url(#flameOuter)" opacity="0.85"/>
+        <ellipse cx="120" cy="18" rx="3.5" ry="7" fill="#ff6b00"/>
+        <ellipse cx="120" cy="21" rx="2" ry="4" fill="#fff176"/>
+        <ellipse cx="119" cy="22" rx="1" ry="2" fill="white" opacity="0.8"/>
+        <animateTransform attributeName="transform" type="rotate" values="3,120,25;-3,120,25;3,120,25" dur="0.7s" repeatCount="indefinite"/>
+      </g>
+      <g id="flame3">
+        <ellipse cx="146" cy="20" rx="5.5" ry="10" fill="url(#flameOuter)" opacity="0.85"/>
+        <ellipse cx="146" cy="23" rx="3.5" ry="7" fill="#ff6b00"/>
+        <ellipse cx="146" cy="26" rx="2" ry="4" fill="#fff176"/>
+        <ellipse cx="145" cy="27" rx="1" ry="2" fill="white" opacity="0.8"/>
+        <animateTransform attributeName="transform" type="rotate" values="-3,146,30;4,146,30;-3,146,30" dur="0.55s" repeatCount="indefinite"/>
+      </g>
+      <!-- smoke -->
+      <g id="smoke1" style="display:none;opacity:0"><circle cx="94" cy="18" r="3.5" fill="rgba(220,220,220,0.5)"/><circle cx="96" cy="11" r="4.5" fill="rgba(200,200,200,0.3)"/><circle cx="92" cy="5" r="5" fill="rgba(180,180,180,0.15)"/></g>
+      <g id="smoke2" style="display:none;opacity:0"><circle cx="120" cy="13" r="3.5" fill="rgba(220,220,220,0.5)"/><circle cx="122" cy="6" r="4.5" fill="rgba(200,200,200,0.3)"/><circle cx="118" cy="0" r="5" fill="rgba(180,180,180,0.15)"/></g>
+      <g id="smoke3" style="display:none;opacity:0"><circle cx="146" cy="18" r="3.5" fill="rgba(220,220,220,0.5)"/><circle cx="148" cy="11" r="4.5" fill="rgba(200,200,200,0.3)"/><circle cx="144" cy="5" r="5" fill="rgba(180,180,180,0.15)"/></g>
+    </svg>
+    <div class="blow-hint" id="blowHint">make a wish and blow... 💨</div>
+    <button class="btn-blow" id="blowBtn" onclick="blowCandles()">💨 Blow!</button>
+    <button class="btn-next" id="nextBtn" onclick="location.href='birthday_page4.html'">Continue ✦</button>
+  </div>
+</div>
+<script>
+
+const ph=document.getElementById('ph');
+for(let i=0;i<25;i++){
+  const s=document.createElement('span');
+  s.className='star';s.textContent='✦';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.fontSize=(7+Math.random()*9)+'px';
+  s.style.animationDelay=Math.random()*3+'s';
+  ph.appendChild(s);
+}
+
+const cfEl=document.getElementById('cf');
+const cols=['#ff6b8a','#f8c8d8','#ffd700','#ff9ff3','#74b9ff','#a29bfe'];
+for(let i=0;i<35;i++){
+  const c=document.createElement('div');c.className='cf';
+  c.style.left=Math.random()*100+'%';
+  c.style.background=cols[Math.floor(Math.random()*cols.length)];
+  c.style.animationDuration=(2.5+Math.random()*4)+'s';
+  c.style.animationDelay=Math.random()*6+'s';
+  c.style.borderRadius=Math.random()>0.5?'50%':'2px';
+  c.style.width=(5+Math.random()*6)+'px';
+  c.style.height=(5+Math.random()*6)+'px';
+  cfEl.appendChild(c);
+}
+function openGift(){
+  const b=document.getElementById('giftBtn');
+  b.classList.remove('bouncing');b.classList.add('opening');
+  document.getElementById('tapHint').textContent='🎁 opening...';
+  setTimeout(()=>{document.getElementById('s1').classList.remove('active');document.getElementById('s2').classList.add('active');},900);
+}
+let blown=0;
+function blowCandles(){
+  if(blown>=3)return;
+  blown++;
+  document.getElementById('flame'+blown).style.display='none';
+  const sm=document.getElementById('smoke'+blown);
+  sm.style.display='block';sm.style.opacity='1';
+  setTimeout(()=>{sm.style.transition='opacity 1.2s';sm.style.opacity='0';},100);
+  setTimeout(()=>{sm.style.display='none';},1400);
+  if(blown===1)document.getElementById('blowBtn').textContent='💨 Again!';
+  if(blown===2)document.getElementById('blowBtn').textContent='💨 One more!';
+  if(blown===3){
+    document.getElementById('blowBtn').disabled=true;
+    document.getElementById('blowHint').textContent='All candles out! ✨ Continue...';
+    const nb=document.getElementById('nextBtn');
+    nb.style.pointerEvents='all';
+    setTimeout(()=>{nb.style.opacity='1';},900);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>How dare you!</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0d0008;display:flex;justify-content:center;min-height:100vh;font-family:'Lato',sans-serif;}
+.phone{width:100%;max-width:420px;min-height:100vh;background:linear-gradient(160deg,#1a0510 0%,#2d0d1a 45%,#1f0812 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem 1.5rem;position:relative;overflow:hidden;gap:1.5rem;}
+.star{position:absolute;color:rgba(255,200,220,0.5);animation:twinkle 3s infinite;pointer-events:none;font-size:10px;}
+@keyframes twinkle{0%,100%{opacity:0.15}50%{opacity:0.8}}
+
+.emoji{font-size:5.5rem;line-height:1;animation:popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.5);}
+@keyframes popIn{0%{transform:scale(0)}100%{transform:scale(1)}}
+.title{font-family:'Playfair Display',serif;color:#ff6b8a;font-size:1.75rem;font-weight:600;text-align:center;}
+.msg{color:rgba(255,185,195,0.85);font-size:0.95rem;text-align:center;line-height:1.8;}
+.btn{padding:14px 42px;border-radius:40px;font-family:'Lato',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.18s;background:transparent;color:rgba(255,180,190,0.9);border:1.5px solid rgba(255,150,180,0.4);-webkit-tap-highlight-color:transparent;}
+.btn:active,.btn:hover{background:rgba(255,150,180,0.18);transform:scale(0.97);}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-9px)}80%{transform:translateX(9px)}}
+.shake{animation:shake 0.4s ease;}
+</style>
+</head>
+<body>
+<div class="phone" id="ph">
+  <div class="emoji" id="em">😤</div>
+  <div class="title">How dare you!</div>
+  <div class="msg">You actually said NO?!<br>There is no NO here, Papa.<br>Only YES. <em>Always</em> YES. 🌹</div>
+  <button class="btn" id="tryBtn" onclick="tryAgain()">Try Again 🐾</button>
+</div>
+<script>
+
+const ph=document.getElementById('ph');
+for(let i=0;i<25;i++){
+  const s=document.createElement('span');
+  s.className='star';
+  s.textContent='✦';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.fontSize=(7+Math.random()*9)+'px';
+  s.style.animationDelay=Math.random()*3+'s';
+  ph.appendChild(s);
+}
+
+let n=0;
+const msgs=['Try Again 🐾','Really?! Try Again 🙃','Last chance... Try Again 😬'];
+function tryAgain(){
+  const em=document.getElementById('em');
+  em.classList.remove('shake');void em.offsetWidth;em.classList.add('shake');
+  n++;
+  if(n>=3){ location.href='birthday_page2.html'; return; }
+  document.getElementById('tryBtn').textContent=msgs[n];
+}
+</script>
+</body>
+</html>
